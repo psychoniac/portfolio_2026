@@ -21,7 +21,7 @@ export default async function AdminPage() {
                     <p className="text-sm text-slate-300">Connecté en tant que {user.email}</p>
                 </div>
                 <form action={signOutAction}>
-                    <Button variant="outline" size="sm" className="border-white/20 bg-white/5">
+                    <Button type="submit" variant="outline" size="sm" className="border-white/20 bg-white/5">
                         Déconnexion
                     </Button>
                 </form>
