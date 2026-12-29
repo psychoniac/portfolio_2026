@@ -1,9 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { GlassCard } from "@/components/glass/GlassCard";
-import { Button } from "@/components/ui/button";
 import { AdminForms } from "@/app/admin/AdminForms";
-import { signOutAction } from "./actions";
+import { SignOutButton } from "@/components/admin/SignOutButton";
 
 export default async function AdminPage() {
     const supabase = await createClient();
@@ -20,11 +19,7 @@ export default async function AdminPage() {
                     <h1 className="text-3xl font-semibold">Administration</h1>
                     <p className="text-sm text-slate-300">Connecté en tant que {user.email}</p>
                 </div>
-                <form action={signOutAction}>
-                    <Button type="submit" variant="outline" size="sm" className="border-white/20 bg-white/5">
-                        Déconnexion
-                    </Button>
-                </form>
+                <SignOutButton />
             </div>
 
             <GlassCard className="p-6 md:p-8">
